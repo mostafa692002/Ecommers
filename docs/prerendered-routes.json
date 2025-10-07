@@ -1,0 +1,13 @@
+{
+  "routes": {
+    "/Ecommers": {},
+    "/Ecommers/brands": {},
+    "/Ecommers/cart": {},
+    "/Ecommers/categories": {},
+    "/Ecommers/forget-password": {},
+    "/Ecommers/home": {},
+    "/Ecommers/login": {},
+    "/Ecommers/products": {},
+    "/Ecommers/register": {}
+  }
+}

@@ -1,0 +1,101 @@
+<div
+  class="max-w-md mx-auto my-10 border border-gray-500 shadow-md p-5 rounded-2xl"
+>
+  <h1 class="font-bold text-2xl pb-4">Adress Now:</h1>
+  <form
+    [formGroup]="adressForm"
+    (ngSubmit)="getValues()"
+    class="max-w-md mx-auto mt-4"
+  >
+    @let error=adressForm.get('email')?.touched&&adressForm.get('email')?.errors;
+    @let errorPassword=adressForm.get('password')?.touched&&adressForm.get('password')?.errors;
+
+    <div class="mb-6">
+      <label
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Your Details</label
+      >
+      <textarea
+        [class]="{
+'bg-red-50':error,
+'border':error,
+'border-red-500':error,
+'text-red-900':error,
+ }"
+        formControlName="details"
+        type="text"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+        placeholder="Type Your Details......."
+        required
+      ></textarea>
+      <errors-msg [control]="adressForm.get('details')"></errors-msg>
+    </div>
+    <div class="mb-6">
+      <label
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Your Phone</label
+      >
+     <div class="flex justify-between items-center">
+         <input
+        [class]="{
+          'bg-red-50': errorPassword,
+          border: errorPassword,
+          'border-red-500': errorPassword,
+          'text-red-900': errorPassword
+        }"
+        formControlName="phone"
+        type="text"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+        placeholder="Phone..."
+        required
+      />
+
+  </div>
+ 
+     <errors-msg [control]="adressForm.get('phone')"></errors-msg>
+    </div>
+    <div class="mb-6">
+      <label
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Your city</label
+      >
+     <div class="flex justify-between items-center">
+         <input
+        [class]="{
+          'bg-red-50': errorPassword,
+          border: errorPassword,
+          'border-red-500': errorPassword,
+          'text-red-900': errorPassword
+        }"
+        formControlName="city"
+        type="text"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+        placeholder="Your city..."
+        required
+      />
+
+  </div>
+ 
+     <errors-msg [control]="adressForm.get('city')"></errors-msg>
+    </div>
+     
+    
+
+    
+      <button
+        [disabled]="isLoading" 
+        class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+      >
+        @if(!isLoading){ Pay }@else { loading... }
+      </button>
+      
+   
+    @if (errorMsge) {
+    <div
+      class="bg-yellow-100 border my-3 border-yellow-400 text-yellow-700 px-4 py-3 rounded relative"
+    >
+      {{ errorMsge }}
+    </div>
+    }
+  </form>
+</div>

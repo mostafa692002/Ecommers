@@ -1,0 +1,42 @@
+@if (control?.errors&&control?.touched&&!control?.getError('mismatch')) {
+<div
+  class="bg-red-100 border my-3 border-red-400 text-red-700 px-4 py-3 rounded relative"
+>
+  <ul class="list-disc pl-5">
+    @if (control?.getError('required')) {
+    <li>Input is required</li>
+    } @if (control?.getError('minlength')) {
+    <li>Input must be at least 2 characters long.</li>
+
+    } @if (control?.getError('maxlength')) {
+    <li>Input must not exceed 20 characters.</li>
+
+    } @if (control?.getError('email')) {
+    <li>Pleas enter a valid email address.</li>
+
+    } @if (control?.getError('pattern')) {
+
+    <li>Password must be at least 8 characters long.</li>
+    <li>
+      Password must contain at least one uppercase letter, one lowercase letter,
+      and one number.
+    </li>
+    <li>
+      Password must include at least one special character (e.g., ! @ # $ %).
+    </li>
+    } @if (control?.getError('mismatch')) {
+    <li>Passwords do not match. Please try again.</li>
+
+    }
+  </ul>
+</div>
+} @if (control?.getError('mismatch')&&control?.get('rePassword')?.touched) {
+<div
+  class="bg-red-100 border my-3 border-red-400 text-red-700 px-4 py-3 rounded relative"
+>
+  <ul class="list-disc pl-5">
+    <li>Password do not match.</li>
+  </ul>
+</div>
+
+}

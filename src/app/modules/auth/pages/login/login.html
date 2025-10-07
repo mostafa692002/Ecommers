@@ -1,0 +1,85 @@
+<div
+  class="max-w-md mx-auto my-10 border border-gray-500 shadow-md p-5 rounded-2xl"
+>
+  <h1 class="font-bold text-2xl text-center">LOGIN</h1>
+  <form
+    [formGroup]="authForm"
+    (ngSubmit)="getValues()"
+    class="max-w-md mx-auto mt-4"
+  >
+    @let error=authForm.get('email')?.touched&&authForm.get('email')?.errors;
+    @let
+    errorPassword=authForm.get('password')?.touched&&authForm.get('password')?.errors;
+
+    <div class="mb-6">
+      <label
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Email address</label
+      >
+      <input
+        [class]="{
+'bg-red-50':error,
+'border':error,
+'border-red-500':error,
+'text-red-900':error,
+ }"
+        formControlName="email"
+        type="email"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+        placeholder="ketun@mailinator.com"
+        required
+      />
+      <errors-msg [control]="authForm.get('email')"></errors-msg>
+    </div>
+    <div class="mb-6">
+      <label
+        class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+        >Password</label
+      >
+     <div class="flex justify-between items-center">
+         <input
+        [class]="{
+          'bg-red-50': errorPassword,
+          border: errorPassword,
+          'border-red-500': errorPassword,
+          'text-red-900': errorPassword
+        }"
+        formControlName="password"
+        [type]="isShowPassword?'password':'text'"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+        placeholder="Password"
+        required
+      />
+      <a (click)="showPassword()" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg cursor-pointer p-2.5 "><i class="fa-solid fa-eye-slash"></i></a>
+
+  </div>
+ 
+     <errors-msg [control]="authForm.get('password')"></errors-msg>
+    </div>
+     
+    
+
+    <div class="flex justify-between">
+      <button
+        [disabled]="isLoading"
+        class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+      >
+        @if(!isLoading){ Login }@else { loading... }
+      </button>
+      <button
+        routerLink="/register"
+        class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
+      >
+        Sign in
+      </button>
+    </div>
+
+    @if (errorMsge) {
+    <div
+      class="bg-yellow-100 border my-3 border-yellow-400 text-yellow-700 px-4 py-3 rounded relative"
+    >
+      {{ errorMsge }}
+    </div>
+    }
+  </form>
+</div>

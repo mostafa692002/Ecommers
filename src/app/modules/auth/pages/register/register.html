@@ -1,0 +1,48 @@
+
+<div class="max-w-md mx-auto my-10 border border-gray-500 shadow-md p-5 rounded-2xl">
+    <h1 class="font-bold text-2xl text-center">Register</h1>
+<form [formGroup]="authForm" (ngSubmit)="getValues()" class="max-w-md mx-auto mt-4">
+ 
+    <div class="mb-6">
+        <label  class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your Name</label>
+        <input formControlName="name" type="text"  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 " placeholder="Full Name....." required />
+        <errors-msg [control]="authForm.get('name')"></errors-msg>
+       
+    </div>
+    
+
+    <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email address</label>
+        <input formControlName="email" type="email" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 " placeholder="ketun@mailinator.com" required />
+             <errors-msg [control]="authForm.get('email')"></errors-msg>
+
+    </div> 
+    <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
+        <input formControlName="password" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 " placeholder="Password" required />
+        <errors-msg [control]="authForm.get('password')"></errors-msg>
+    
+    </div> 
+    <div class="mb-6">
+        <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Confirm Password</label>
+        <input formControlName="rePassword" type="password" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 " placeholder="Re-Password" required />
+  <errors-msg [control]="authForm"></errors-msg>
+    
+    </div> 
+  
+    <button [disabled]="isLoading"
+    class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">
+    @if(!isLoading){
+Register
+    }@else {
+        loading...
+    }
+  </button>
+
+   @if (errorMsge) {
+    <div class="bg-yellow-100 border my-3 border-yellow-400 text-yellow-700 px-4 py-3 rounded relative">
+        {{errorMsge}}
+    </div>
+   }
+</form>
+</div>

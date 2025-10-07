@@ -1,0 +1,17 @@
+<div class="grid sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
+@for (brands of brands; track $index) {
+    <div class="product shadow-md my-5 hover:border hover:border-main rounded-2xl m-4 bg-gray-100 cursor-pointer ">
+          
+            <img [src]="brands.image" class="w-full object-cover rounded-2xl h-5/6" alt="">
+          
+             
+            
+            <div class=" my-4 px-4 ">
+                <h2 class=" text-center text-3xl font-bold">{{brands.name}}</h2>
+            </div>
+      
+        </div>
+}
+</div>
+
+

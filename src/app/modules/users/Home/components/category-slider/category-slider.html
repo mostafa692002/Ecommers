@@ -1,0 +1,12 @@
+ <h2 class="text-3xl text-main  font-bold border-b border-black pb-2  my-4">Shop Popular category:</h2>
+ <owl-carousel-o [options]="customOptions">
+
+    @for (category of categoryes; track category._id) {
+      <ng-template carouselSlide [id]="category._id">
+        <img [src]="category.image" [alt]="category.name" class="h-1/4 object-fill" >
+         <p class="text-black font-bold">{{category.name}}</p>
+      </ng-template>
+    
+    }
+
+  </owl-carousel-o>
